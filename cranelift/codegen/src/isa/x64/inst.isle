@@ -1273,10 +1273,24 @@
 
 ;; Turn a vector type into its integer-typed vector equivalent.
 (decl vec_int_type (Type) Type)
+(rule (vec_int_type (multi_lane 8 2)) $I8X2)
+(rule (vec_int_type (multi_lane 8 4)) $I8X4)
+(rule (vec_int_type (multi_lane 8 8)) $I8X8)
 (rule (vec_int_type (multi_lane 8 16)) $I8X16)
+(rule (vec_int_type (multi_lane 8 32)) $I8X32) ;; AVX-512
+(rule (vec_int_type (multi_lane 8 64)) $I8X64) ;; AVX-512
+(rule (vec_int_type (multi_lane 16 2)) $I16X2)
+(rule (vec_int_type (multi_lane 16 4)) $I16X4)
 (rule (vec_int_type (multi_lane 16 8)) $I16X8)
+(rule (vec_int_type (multi_lane 16 16)) $I16X16) ;; AVX-512
+(rule (vec_int_type (multi_lane 16 32)) $I16X32) ;; AVX-512
+(rule (vec_int_type (multi_lane 32 2)) $I32X2)
 (rule (vec_int_type (multi_lane 32 4)) $I32X4)
+(rule (vec_int_type (multi_lane 32 8)) $I32X8) ;; AVX-512
+(rule (vec_int_type (multi_lane 32 16)) $I32X16) ;; AVX-512
 (rule (vec_int_type (multi_lane 64 2)) $I64X2)
+(rule (vec_int_type (multi_lane 64 4)) $I64X4) ;; AVX-512
+(rule (vec_int_type (multi_lane 64 8)) $I64X8) ;; AVX-512
 
 ;; Performs an xor operation of the two operands specified.
 (decl x64_xor_vector (Type Xmm XmmMem) Xmm)
