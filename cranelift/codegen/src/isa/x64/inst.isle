@@ -3125,8 +3125,13 @@
 
 ;; Helpers for creating `pcmpeq*` instructions.
 (decl x64_pcmpeq (Type Xmm XmmMem) Xmm)
-(rule (x64_pcmpeq $I8X16 x y) (x64_pcmpeqb x y))
+(rule (x64_pcmpeq $I8X2 x y) (x64_pcmpeqb x y))
+(rule (x64_pcmpeq $I8X4 x y) (x64_pcmpeqb x y))
+(rule (x64_pcmpeq $I8X8 x y) (x64_pcmpeqb x y))
+(rule (x64_pcmpeq $I16X2 x y) (x64_pcmpeqw x y))
+(rule (x64_pcmpeq $I16X4 x y) (x64_pcmpeqw x y))
 (rule (x64_pcmpeq $I16X8 x y) (x64_pcmpeqw x y))
+(rule (x64_pcmpeq $I32X2 x y) (x64_pcmpeqd x y))
 (rule (x64_pcmpeq $I32X4 x y) (x64_pcmpeqd x y))
 (rule (x64_pcmpeq $I64X2 x y)
       (if-let true (has_sse41))
