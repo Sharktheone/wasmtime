@@ -215,13 +215,24 @@
 (extern const $F64 Type)
 (extern const $F128 Type)
 
+(extern const $I8X2 Type)
+(extern const $I8X4 Type)
 (extern const $I8X8 Type)
 (extern const $I8X16 Type)
+(extern const $I8X32 Type) ;; AVX-512
+(extern const $I8X64 Type) ;; AVX-512
+(extern const $I16X2 Type)
 (extern const $I16X4 Type)
 (extern const $I16X8 Type)
+(extern const $I16X16 Type) ;; AVX-512
+(extern const $I16X32 Type) ;; AVX-512
 (extern const $I32X2 Type)
 (extern const $I32X4 Type)
+(extern const $I32X8 Type) ;; AVX-512
+(extern const $I32X16 Type) ;; AVX-512
 (extern const $I64X2 Type)
+(extern const $I64X4 Type) ;; AVX-512
+(extern const $I64X8 Type) ;; AVX-512
 
 (extern const $F16X8 Type)
 (extern const $F32X4 Type)
